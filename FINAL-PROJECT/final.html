@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <script src="https://cdn.jsdelivr.net/npm/vue/dist/vue.js"></script>
+    <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NBA Stats Viewer</title>
+</head>
+<body>
+    <div id="app">
+        <h1>FINAL PROJECT YAY!!!</h1>
+        <div id="playerteam-wrapper" style="display: flex;">
+            <template v-for="(player, index) in selectedPlayers">
+                <player-pic :key="'player-' + index" :player="player.id" :text="player.name"></player-pic>
+                <player-pic :key="'team-' + index" v-if="selectedTeams[index] !== undefined" :player="null" 
+                :team="selectedTeams[index].team" :season="selectedTeams[index].season" :text="selectedTeams[index].season 
+                + ' ' + teamMap[selectedTeams[index].team]"></player-pic>
+            </template>
+        </div>
+        <search-bar 
+            key="team-search"
+            v-if="selectedPlayers.length !== selectedTeams.length" 
+            :player="selectedPlayers[selectedPlayers.length - 1].id" 
+            :team="null"  
+            :season="null" 
+            @add-team="addTeamParent"
+        ></search-bar>
+        <search-bar 
+            key="player-search"
+            v-if="selectedPlayers.length === selectedTeams.length"
+            :player="null"
+            :team="selectedTeams[selectedTeams.length - 1].team"  
+            :season="selectedTeams[selectedTeams.length - 1].season" 
+            @add-player="addPlayerParent"></search-bar>
+    </div>
+
+    <script src="search-bar.js"></script>
+    <script src="player-pic.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
